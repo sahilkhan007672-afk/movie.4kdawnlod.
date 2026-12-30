@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movie 4K Download</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101010;
+  color: white;
+}
+header {
+  background: #181818;
+  padding: 22px 10px;
+  text-align: center;
+  border-bottom: 3px solid #e5b900;
+}
+header h1 {
+  color: #ffcc00;
+  margin: 0;
+  font-size: 28px;
+}
+header p {
+  color: #ccc;
+}
+.search {
+  text-align: center;
+  padding: 20px;
+}
+.search input {
+  width: 90%;
+  max-width: 450px;
+  padding: 13px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+}
+.container {
+  padding: 15px;
+  max-width: 900px;
+  margin: auto;
+}
+h2 {
+  color: #ffcc00;
+}
+.player {
+  background: #222;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+}
+video {
+  width: 100%;
+  max-height: 450px;
+  background: black;
+}
+.upload {
+  margin-top: 15px;
+  padding: 12px;
+  background: #292929;
+  border-radius: 8px;
+}
+input[type=file] {
+  margin-top: 12px;
+  max-width: 100%;
+}
+.card {
+  background: #222;
+  margin-top: 15px;
+  padding: 15px;
+  border-radius: 10px;
+}
+button {
+  background: #ffcc00;
+  color: black;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #aaa;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎬 MOVIE 4K DOWNLOAD</h1>
+  <p>HD MOVIES • 4K VIDEOS • ENTERTAINMENT</p>
+</header>
+
+<div class="search">
+  <input type="text"
+  id="searchBox"
+  placeholder="Search Movies..."
+  oninput="searchMovies()">
+</div>
+
+<div class="container">
+
+<h2>🎥 Watch Movies</h2>
+
+<div class="player">
+  <video id="moviePlayer" controls>
+    <source src="YOUR_VIDEO_URL.mp4" type="video/mp4">
+    Your browser does not support video.
+  </video>
+  <h3 id="movieTitle">Your Movie</h3>
+</div>
+
+<div class="upload">
+  <h3>📁 अपनी वीडियो चुनें</h3>
+  <input type="file" id="videoFile" accept="video/*">
+  <p>यह विकल्प आपके फोन पर वीडियो का प्रीव्यू चलाएगा।</p>
+</div>
+
+<h2>🍿 Latest Movies</h2>
+
+<div id="movieList">
+  <div class="card">
+    <h3>Movie 1</h3>
+    <p>HD Video</p>
+    <button onclick="playMovie('YOUR_VIDEO_URL.mp4','Movie 1')">
+      ▶ Watch Now
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>Movie 2</h3>
+    <p>4K Video</p>
+    <button onclick="playMovie('YOUR_SECOND_VIDEO_URL.mp4','Movie 2')">
+      ▶ Watch Now
+    </button>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  © 2026 Movie 4K Download
+  <p>All Rights Reserved</p>
+</footer>
+
+<script>
+function playMovie(url, title) {
+  const player = document.getElementById("moviePlayer");
+  player.src = url;
+  player.play();
+  document.getElementById("movieTitle").innerText = title;
+}
+
+document.getElementById("videoFile").addEventListener("change", function() {
+  const file = this.files[0];
+  if (file) {
+    const url = URL.createObjectURL(file);
+    playMovie(url, file.name);
+  }
+});
+
+function searchMovies() {
+  const value = document.getElementById("searchBox").value.toLowerCase();
+  const cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    card.style.display =
+      card.innerText.toLowerCase().includes(value) ? "" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
